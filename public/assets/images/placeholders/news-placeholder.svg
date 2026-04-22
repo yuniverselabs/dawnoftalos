@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Dawn of Talos related news placeholder</title>
+  <desc id="desc">A decorative gradient placeholder image for related news cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11264d"/>
+      <stop offset="100%" stop-color="#0b162b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="210" cy="200" r="90" fill="#1b3f7a" opacity="0.75"/>
+  <circle cx="1020" cy="120" r="70" fill="#3f71ff" opacity="0.55"/>
+  <rect x="120" y="320" width="960" height="16" rx="8" fill="#6d90ff" opacity="0.68"/>
+  <rect x="120" y="356" width="760" height="14" rx="7" fill="#7ea0ff" opacity="0.5"/>
+  <text x="120" y="470" fill="#dce7ff" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700">Dawn of Talos</text>
+  <text x="120" y="525" fill="#9db6ff" font-family="Arial, Helvetica, sans-serif" font-size="34">Related News</text>
+</svg>

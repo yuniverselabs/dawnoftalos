@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Dawn of Talos tutorial placeholder</title>
+  <desc id="desc">A decorative placeholder image used for tutorial cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172f63"/>
+      <stop offset="100%" stop-color="#0c1a31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="110" y="120" width="420" height="275" rx="18" fill="#2a4e94" opacity="0.5"/>
+  <rect x="580" y="160" width="500" height="18" rx="9" fill="#9db6ff" opacity="0.8"/>
+  <rect x="580" y="198" width="390" height="14" rx="7" fill="#9db6ff" opacity="0.55"/>
+  <rect x="580" y="230" width="450" height="14" rx="7" fill="#9db6ff" opacity="0.45"/>
+  <rect x="110" y="430" width="980" height="14" rx="7" fill="#7ea0ff" opacity="0.5"/>
+  <text x="110" y="520" fill="#eef3ff" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700">Dawn of Talos</text>
+  <text x="110" y="572" fill="#9db6ff" font-family="Arial, Helvetica, sans-serif" font-size="34">Tutorials</text>
+</svg>
+</svg>
