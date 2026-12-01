@@ -11,6 +11,9 @@ tags: [contact]
 categories: [Site]
 ---
 # Contact
-For tips, corrections, partnerships, or editorial questions, use the form below.
-Messages are sent to:
-`info@dawnoftalos.com`
+
+For news tips, factual corrections, source material, partnerships, accessibility help, or privacy requests, email [info@dawnoftalos.com](mailto:info@dawnoftalos.com).
+
+Please include the relevant article URL when requesting a correction. Do not send confidential, proprietary, legally restricted, or embargoed material unless appropriate terms have already been agreed.
+
+Newsletter subscribers can unsubscribe through the link in any Dawn Briefing. Privacy-related requests are explained in our [Privacy Policy](/privacy).

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.next-security/
+.next-preview/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store

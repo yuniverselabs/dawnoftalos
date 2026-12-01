@@ -1,0 +1,40 @@
+{
+  "name": "dawn-of-talos",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev --port 7777",
+    "build": "next build",
+    "start": "next start --port 7777",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:generation": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' scripts/generationSchedule.test.ts",
+    "test:news-images": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' scripts/newsImage.test.ts",
+    "test:observatory": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' scripts/observatory.test.ts",
+    "audit:news": "node scripts/auditNews.mjs",
+    "audit:editorial": "node scripts/auditEditorial.mjs",
+    "generate": "ts-node -r dotenv/config --compiler-options '{\"module\":\"CommonJS\"}' scripts/generatePost.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "gray-matter": "^4.0.3",
+    "next": "^16.4.6",
+    "openai": "^6.32.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

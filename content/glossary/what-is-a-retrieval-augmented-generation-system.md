@@ -1,5 +1,5 @@
 ---
-title: What is a Retrieval-Augmented Generation (RAG) System?
+title: Retrieval-Augmented Generation (RAG)
 slug: what-is-a-retrieval-augmented-generation-system
 type: glossary
 status: published
@@ -11,9 +11,13 @@ seo_title: What is RAG? | AI Glossary
 seo_description: A practical definition of Retrieval-Augmented Generation and why it matters.
 ---
 # Retrieval-Augmented Generation (RAG)
-RAG is a pattern where a system fetches relevant documents first, then sends those documents to a model as additional context.
 
-## Benefits
-- better factual grounding
-- easier source attribution
-- safer domain-specific answers
+Retrieval-augmented generation, or RAG, is a design in which software searches for relevant material and gives the retrieved passages to a language model as context for an answer. The model does not automatically know whether a passage is true or current.
+
+## An example
+
+A workplace assistant might find an approved leave policy, then answer an employee’s question with a link to the relevant section.
+
+## What to remember
+
+Good retrieval makes claims easier to check, but a missing, outdated, or malicious source can still lead to a wrong answer. Open the cited passage for any consequential decision.

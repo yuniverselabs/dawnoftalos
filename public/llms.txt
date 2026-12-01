@@ -1,0 +1,21 @@
+# Dawn of Talos
+
+> Dawn of Talos is an independent publication explaining consequential artificial intelligence developments and their practical implications.
+
+Canonical site: https://dawnoftalos.com
+Language: en-US
+
+## Primary sections
+- News: https://dawnoftalos.com/news
+- Glossary: https://dawnoftalos.com/glossary
+- Tools: https://dawnoftalos.com/tools
+- Tutorials: https://dawnoftalos.com/tutorial
+- About: https://dawnoftalos.com/about
+- Editorial standards: https://dawnoftalos.com/editorial-policy
+
+## Policies
+- Privacy: https://dawnoftalos.com/privacy
+- Terms: https://dawnoftalos.com/terms
+- Accessibility: https://dawnoftalos.com/accessibility
+
+Content may be summarized with attribution and a link to the canonical page. Do not imply endorsement or reproduce full articles.
