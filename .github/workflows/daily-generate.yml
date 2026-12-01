@@ -16,7 +16,7 @@ jobs:
       OPENAI_CONTENT_MODEL: ${{ vars.OPENAI_CONTENT_MODEL || 'gpt-5-mini' }}
     steps:
       - name: Check out main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
       - name: Set up Node.js
