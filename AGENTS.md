@@ -36,7 +36,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Include valid publication date, slug, title, excerpt, categories, tags, SEO fields, and direct source URLs. News also needs an approved local image; tool guides need `tool_name`; tools and tutorials need a `topic-*` tag. Verify time-sensitive claims and source links before keeping a generated post.
 - GitHub Actions commits generated Markdown to the production branch. Vercel deploys that branch through its Git integration. Keep `OPENAI_API_KEY` in GitHub Actions secrets and Brevo credentials in Vercel environment variables; never place secrets in Markdown or `public/`.
 - Production is a Next.js app on Vercel. Use Next.js route handlers for server-side work and Vercel environment variables for runtime secrets. Do not restore PHP, static-export, HostGator, or cPanel deployment code.
-- Preview deployments must stay out of search indexes. Keep Vercel preview `noindex` metadata and a disallow-all robots response; production may be indexed.
+- Preview deployments and prelaunch production deployments must stay out of search indexes. Keep `SITE_INDEXING_ENABLED=false` until the custom production domain is connected and verified; then set it to `true` and redeploy. Preview deployments remain `noindex` even when the production flag is enabled.
 - The private `/observatory` console is a Next.js route on Vercel, backed by Upstash Redis when configured. Never store its secrets in client code or Markdown. Keep its route out of navigation and search indexes. Record country and state/region when Vercel supplies them; avoid storing query strings and form contents. See `OBSERVATORY.md` for setup.
 
 # Agency workflow

@@ -4,6 +4,7 @@ export const SITE_DESCRIPTION =
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "info@dawnoftalos.com";
 export const LEGAL_EFFECTIVE_DATE = "November 17, 2026";
 export const SOCIAL_IMAGE = "/opengraph-image";
+export const SITE_INDEXING_ENABLED = process.env.SITE_INDEXING_ENABLED === "true" && process.env.VERCEL_ENV !== "preview";
 export const SITE_KEYWORDS = [
   "artificial intelligence news",
   "AI news explained",

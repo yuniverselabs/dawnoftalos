@@ -41,7 +41,7 @@ The development server runs at `http://localhost:7777`. Run `npm run lint`, `npm
 ## Vercel deployment
 
 1. Import `yuniverselabs/dawnoftalos` into a Vercel project. Use the repository root, the Next.js framework preset, `main` as the Production Branch, and the repository's default `npm run build`. Do not set a static Output Directory or enable static export.
-2. Set `NEXT_PUBLIC_SITE_URL` to the final production origin, such as `https://dawnoftalos.com`, in the **Production** environment. Set `NEXT_PUBLIC_CONTACT_EMAIL` there too. Add the production domain in Vercel and update DNS when the project is ready to serve traffic.
+2. Set `NEXT_PUBLIC_SITE_URL` to the final production origin, such as `https://dawnoftalos.com`, in the **Production** environment. Set `NEXT_PUBLIC_CONTACT_EMAIL` there too. Keep `SITE_INDEXING_ENABLED=false` during acceptance testing. Add the production domain in Vercel and update DNS when the project is ready to serve traffic; only then set `SITE_INDEXING_ENABLED=true` and redeploy.
 3. Set `BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_TEMPLATE_ID`, and `BREVO_REDIRECTION_URL` as **Production** environment variables. The redirect must be an HTTPS URL on the final site, such as `https://dawnoftalos.com/newsletter/confirmed/`. These server-side names must not use `NEXT_PUBLIC_`. See [Brevo setup](brevo/README.md).
 4. Allow Vercel's Git integration to deploy pushes to `main`. Pull requests can get Preview deployments; the app marks previews `noindex` and serves a disallow-all `robots.txt` there. Do not set the production site URL to a preview domain.
 5. After the first deployment, check `/`, `/about/`, `/news/`, `/glossary/`, `/tools/`, `/tutorial/`, `/search/`, `/robots.txt`, `/sitemap.xml`, and `/feed.xml`. Test the signup with a fresh email alias and confirm that a generated commit triggers a new deployment.
@@ -65,6 +65,7 @@ For project setup and runtime details, see Vercel's [Git deployment](https://ver
 - [ ] Test Observatory login, traffic capture, pagination, self-block prevention, block/unblock behavior, and Vercel Firewall rules on the production deployment.
 - [ ] Complete the real-browser accessibility and newsletter double-opt-in checks.
 - [ ] Connect `dawnoftalos.com` in Vercel, then make the final Namecheap DNS change after preview acceptance.
+- [ ] After the custom domain and HTTPS work, set `SITE_INDEXING_ENABLED=true`, redeploy, and verify the production robots response permits indexing.
 - [ ] After DNS and HTTPS settle, submit the sitemap in Google Search Console and begin monitoring indexing and Core Web Vitals.
 
 ## Editorial and advertising
