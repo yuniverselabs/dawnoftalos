@@ -59,7 +59,7 @@ For project setup and runtime details, see Vercel's [Git deployment](https://ver
 - [x] Pass lint, type checking, generation, image, Observatory, editorial, dependency-security, and production-build checks.
 - [ ] Review the complete migration diff, commit it, and push the production branch to GitHub.
 - [ ] Import the repository into Vercel and confirm a Preview deployment before assigning the production domain.
-- [ ] Add the Vercel, Brevo, Upstash, and Observatory Production environment variables listed in `.env.example`.
+- [ ] Add the Vercel, Brevo, Upstash, and Observatory Production environment variables listed in `.env.example`. Vercel-injected `KV_REST_API_URL` and writable `KV_REST_API_TOKEN` are accepted directly.
 - [ ] Add `OPENAI_API_KEY` and `RESEND_API_KEY` as GitHub Actions secrets, `OPENAI_CONTENT_MODEL` and `RESEND_FROM_EMAIL` as Actions variables, and confirm Actions can push to `main`.
 - [ ] Run the generation workflow manually once and confirm that its commit triggers a Vercel deployment.
 - [ ] Test Observatory login, traffic capture, pagination, self-block prevention, block/unblock behavior, and Vercel Firewall rules on the production deployment.

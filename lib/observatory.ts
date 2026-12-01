@@ -9,17 +9,20 @@ export const OBSERVATORY_PATH = "/observatory";
 export const OBSERVATORY_COOKIE = "talos_observatory";
 const keyPrefix = "talos:observatory:";
 
+function redisRestUrl() { return process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || ""; }
+function redisRestToken() { return process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || ""; }
+
 export type Visit = GeoLocation & { at: string; ip: string; path: string; device: string; kind: "page" | "suspicious" };
 export type SecurityEvent = GeoLocation & { at: string; ip: string; event: string };
 
 export function observatoryReady() {
-  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN && process.env.OBSERVATORY_PASSWORD_HASH?.startsWith("scrypt$") && (process.env.OBSERVATORY_SESSION_SECRET?.length || 0) >= 32);
+  return Boolean(redisRestUrl().startsWith("https://") && redisRestToken() && process.env.OBSERVATORY_PASSWORD_HASH?.startsWith("scrypt$") && (process.env.OBSERVATORY_SESSION_SECRET?.length || 0) >= 32);
 }
 
 export async function redis(command: (string | number)[]) {
   if (!observatoryReady()) throw new Error("Observatory is not configured");
-  const response = await fetch(process.env.UPSTASH_REDIS_REST_URL!, {
-    method: "POST", headers: { Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`, "Content-Type": "application/json" },
+  const response = await fetch(redisRestUrl(), {
+    method: "POST", headers: { Authorization: `Bearer ${redisRestToken()}`, "Content-Type": "application/json" },
     body: JSON.stringify(command), cache: "no-store",
   });
   if (!response.ok) throw new Error(`Observatory storage returned ${response.status}`);
@@ -30,8 +33,8 @@ export async function redis(command: (string | number)[]) {
 
 export async function redisPipeline(commands: (string | number)[][]) {
   if (!observatoryReady()) throw new Error("Observatory is not configured");
-  const response = await fetch(`${process.env.UPSTASH_REDIS_REST_URL!.replace(/\/$/, "")}/pipeline`, {
-    method: "POST", headers: { Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`, "Content-Type": "application/json" },
+  const response = await fetch(`${redisRestUrl().replace(/\/$/, "")}/pipeline`, {
+    method: "POST", headers: { Authorization: `Bearer ${redisRestToken()}`, "Content-Type": "application/json" },
     body: JSON.stringify(commands), cache: "no-store",
   });
   if (!response.ok) throw new Error(`Observatory storage returned ${response.status}`);

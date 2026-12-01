@@ -4,7 +4,7 @@
 
 ## Enable it
 
-1. Create an Upstash Redis database through Vercel Marketplace or Upstash. Copy its REST URL and token into Production environment variables `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Do not use the read-only token. This is persistent storage; Vercel function files are temporary.
+1. Create an Upstash Redis database through Vercel Marketplace or Upstash. The Observatory accepts either the Vercel-injected writable pair `KV_REST_API_URL` and `KV_REST_API_TOKEN`, or the equivalent `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Do not use `KV_REST_API_READ_ONLY_TOKEN` because the Observatory records visits and blocks. Do not map `REDIS_URL`; it is a Redis-protocol connection string, while this implementation uses the HTTPS REST endpoint. This is persistent storage; Vercel function files are temporary.
 2. Run `node scripts/createObservatoryPassword.mjs` locally. Store the generated `OBSERVATORY_PASSWORD_HASH` and `OBSERVATORY_SESSION_SECRET` as Production environment variables. Use a unique password in your password manager. Never put these values in Git or a `NEXT_PUBLIC_` variable. Redeploy after setting them.
 3. Visit `/observatory` on the production domain. Check that an incorrect password fails, a valid password works, a page request appears with country and state/region when Vercel supplies them, and a test IP can be blocked and unblocked.
 4. Add a Vercel Firewall rate-limit rule for `/api/observatory/auth` as a second layer. The route already limits each IP to five password attempts in 15 minutes through Redis.
